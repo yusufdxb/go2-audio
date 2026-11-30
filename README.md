@@ -95,7 +95,7 @@ layout.data_offset: <frame_sequence_number>                  # monotonic counter
 
 ## Audio Quality Notes
 
-The Go2's internal microphone sits inside the robot body, close to the motors. **Significant motor and mechanical noise is expected and very difficult to fully eliminate.** This is a hardware limitation, not a software bug. Do not expect clean, studio-quality audio from the onboard mic.
+The Go2's internal microphone sits inside the robot body, close to the motors. **Motor and mechanical noise is significant and difficult to eliminate fully.** It originates in the robot hardware, so for clean audio use an external USB microphone (see below).
 
 What to expect:
 

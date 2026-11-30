@@ -1,9 +1,8 @@
 # Why Go2's DDS `/audiosender` Topic Is Broken
 
-> **Reproducibility note**: The spectral tests described below were performed
-> manually during initial investigation. The analysis scripts are not included
-> in this repository. The results are documented here for reference but should
-> be treated as one-time empirical findings, not automated reproducible tests.
+> **Method note**: The spectral tests described below were run manually during
+> the initial investigation on the GO2. The results are recorded here as
+> one-time empirical findings; the analysis scripts are not in this repository.
 
 ## Summary
 
