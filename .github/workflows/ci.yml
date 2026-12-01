@@ -28,7 +28,17 @@ jobs:
         with:
           python-version: "3.10"
       - name: Install system dependencies
-        run: sudo apt-get update && sudo apt-get install -y portaudio19-dev
+        run: sudo apt-get update && sudo apt-get install -y portaudio19-dev pulseaudio
+      # unitree_webrtc_connect imports sounddevice, which initializes PortAudio
+      # at import time. The runner's PortAudio has a PulseAudio backend but no
+      # server, so importing go2_audio.capture raised PortAudioError and test
+      # collection aborted. A PulseAudio server with a null sink lets the
+      # import succeed; no test touches real audio hardware.
+      - name: Start a dummy PulseAudio sink
+        run: |
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=ci_null
+          pactl info | grep -E 'Server Name|Default Sink'
       - run: pip install -e ".[dev]"
       - run: python3 -m pytest tests/ -v --ignore=tests/test_noise_reducer.py
 
